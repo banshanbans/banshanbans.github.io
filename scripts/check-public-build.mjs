@@ -11,7 +11,15 @@ const failures = [];
 if (content.projects.length !== 4) failures.push("portfolio must contain exactly four selected projects");
 if (content.alsoBuilt.length !== 4) failures.push("portfolio must contain exactly four also-built projects");
 
-const publicRepositories = content.projects.filter((project) => project.repository).map((project) => project.name);
+const selectedOrder = content.projects.map((project) => project.name).join(",");
+if (selectedOrder !== "SocialDog,AnjuGuard,13110,DeepLoc Benchmark") {
+  failures.push(`unexpected selected project order: ${selectedOrder}`);
+}
+
+const publicRepositories = content.projects
+  .filter((project) => project.repository)
+  .map((project) => project.name)
+  .sort();
 if (publicRepositories.join(",") !== "13110,AnjuGuard") {
   failures.push(`unexpected public repository set: ${publicRepositories.join(",")}`);
 }
@@ -19,6 +27,30 @@ if (publicRepositories.join(",") !== "13110,AnjuGuard") {
 const recognitions = content.projects.filter((project) => project.recognition).map((project) => project.name);
 if (recognitions.join(",") !== "AnjuGuard") {
   failures.push(`unexpected recognition set: ${recognitions.join(",")}`);
+}
+
+const shortRecognitions = content.projects
+  .filter((project) => project.recognitionShort)
+  .map((project) => project.name);
+if (shortRecognitions.join(",") !== "AnjuGuard") {
+  failures.push(`unexpected homepage recognition set: ${shortRecognitions.join(",")}`);
+}
+
+for (const project of content.projects) {
+  if (!project.caseStudy || !["problem", "built", "why"].every((field) => project.caseStudy[field]?.en && project.caseStudy[field]?.zh)) {
+    failures.push(`${project.name} is missing a bilingual case study`);
+  }
+}
+
+for (const project of content.alsoBuilt) {
+  if (!project.description?.en || !project.description?.zh) {
+    failures.push(`${project.name} is missing a bilingual also-built description`);
+  }
+}
+
+const socialdog = content.projects.find((project) => project.id === "socialdog");
+if (!socialdog || socialdog.images.length !== 3 || socialdog.images.some((image) => typeof image !== "object")) {
+  failures.push("SocialDog must expose three structured, privacy-safe product surfaces");
 }
 
 const privateMarkers = [
@@ -81,6 +113,39 @@ for (const route of requiredRoutes) {
     failures.push(`missing GitHub Pages artifact: ${route}`);
   }
 }
+
+const htmlRoutes = requiredRoutes.filter((route) => route.endsWith(".html") && route !== "404.html");
+for (const route of htmlRoutes) {
+  const file = path.join(root, "dist", "client", route);
+  if (!existsSync(file)) continue;
+  const html = readFileSync(file, "utf8");
+  const routePath = route === "index.html" ? "" : route.replace(/index\.html$/, "");
+  const canonical = `https://banshanbans.github.io/${routePath}`;
+  if (!html.includes(`<link rel="canonical" href="${canonical}"`)) {
+    failures.push(`${route} has an incorrect canonical URL`);
+  }
+  if (!html.includes('property="og:image" content="https://banshanbans.github.io/assets/og/portfolio-preview.jpg"')) {
+    failures.push(`${route} is missing the social preview image`);
+  }
+  if (!html.includes('name="twitter:card" content="summary_large_image"')) {
+    failures.push(`${route} is missing large Twitter card metadata`);
+  }
+}
+
+const optimizedAssets = filesUnder(path.join(root, "public", "assets", "projects"))
+  .filter((file) => path.basename(file).startsWith("socialdog-") && /\.(?:avif|webp)$/.test(file));
+if (optimizedAssets.length !== 8) failures.push(`expected 8 optimized SocialDog assets, found ${optimizedAssets.length}`);
+for (const asset of optimizedAssets) {
+  if (statSync(asset).size > 300_000) failures.push(`${path.basename(asset)} exceeds 300 KB`);
+}
+
+if (existsSync(path.join(root, "public", "assets", "projects", "socialdog-shift-note.png"))) {
+  failures.push("legacy 2 MB SocialDog image must not ship");
+}
+
+const socialPreview = path.join(root, "public", "assets", "og", "portfolio-preview.jpg");
+if (!existsSync(socialPreview)) failures.push("missing social preview image");
+else if (statSync(socialPreview).size > 500_000) failures.push("social preview image exceeds 500 KB");
 
 if (failures.length) {
   for (const failure of failures) console.error(`ERROR: ${failure}`);

@@ -42,6 +42,7 @@ body {
 body, button, a { font-family: inherit; }
 a { color: inherit; text-decoration: none; }
 img { display: block; max-width: 100%; }
+picture { display: block; width: 100%; height: 100%; }
 svg { flex: 0 0 auto; }
 ::selection { color: #fff; background: var(--blue); }
 :focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
@@ -213,7 +214,8 @@ svg { flex: 0 0 auto; }
 
 .thesis-en,
 .thesis-zh,
-.current-note { grid-column: 1; }
+.current-note,
+.hero-actions { grid-column: 1; }
 
 .thesis-en {
   max-width: 35rem;
@@ -253,8 +255,32 @@ svg { flex: 0 0 auto; }
 
 .current-note p { margin: 0; }
 
+.hero-actions {
+  display: flex;
+  gap: 0.75rem 1.5rem;
+  align-items: center;
+  justify-content: flex-end;
+  margin-top: 1.65rem;
+  flex-wrap: wrap;
+}
+
+.hero-actions a {
+  display: inline-flex;
+  gap: 0.42rem;
+  align-items: center;
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid currentColor;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.72rem;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.hero-actions a:first-child { color: var(--blue); }
+.hero-actions svg { width: 0.9rem; height: 0.9rem; }
+
 .time-scale {
-  grid-row: 1 / span 3;
+  grid-row: 1 / span 4;
   grid-column: 2;
   display: flex;
   min-height: 17rem;
@@ -474,13 +500,37 @@ svg { flex: 0 0 auto; }
   letter-spacing: -0.045em;
 }
 
-.project-card p {
-  min-height: 2.6rem;
-  margin: 1rem 0;
+.project-card-eyebrow,
+.project-card-summary {
   color: var(--muted);
   font-family: "IBM Plex Mono", monospace;
   font-size: 0.68rem;
   line-height: 1.5;
+}
+
+.project-card-eyebrow {
+  min-height: auto;
+  margin: 1rem 0 0;
+  color: var(--project-accent, var(--muted));
+  text-transform: uppercase;
+}
+
+.project-card-summary {
+  min-height: 3.2rem;
+  margin: 0.65rem 0 1rem;
+}
+
+.project-card-recognition {
+  width: max-content;
+  max-width: 100%;
+  margin: 0 0 1rem;
+  padding: 0.38rem 0.52rem;
+  border: 1px solid var(--coral);
+  color: var(--coral);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.6rem;
+  line-height: 1.35;
+  text-transform: uppercase;
 }
 
 .project-card-image {
@@ -501,7 +551,7 @@ svg { flex: 0 0 auto; }
 }
 
 .project-card:nth-child(1) .project-card-image img { object-position: center 20%; }
-.project-card:nth-child(3) .project-card-image img { object-position: center 43%; }
+.project-card:nth-child(2) .project-card-image img { object-position: center 43%; }
 .project-card:nth-child(4) .project-card-image img { object-position: center 55%; }
 
 .project-card-cta {
@@ -585,11 +635,30 @@ svg { flex: 0 0 auto; }
   min-height: 3.2rem;
   align-items: center;
   justify-content: space-between;
-  font-family: "Barlow Condensed", "Noto Sans SC Variable", sans-serif;
-  font-size: 1.65rem;
+  gap: 1rem;
 }
 
 .also-built a svg { width: 1rem; height: 1rem; }
+
+.also-built li a > span,
+.also-built li > span {
+  display: grid;
+  gap: 0.2rem;
+  justify-items: start;
+}
+
+.also-built strong {
+  font-family: "Barlow Condensed", "Noto Sans SC Variable", sans-serif;
+  font-size: 1.55rem;
+  font-weight: 500;
+}
+
+.also-built small {
+  color: var(--muted);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.6rem;
+  line-height: 1.45;
+}
 
 .site-footer {
   display: flex;
@@ -604,6 +673,7 @@ svg { flex: 0 0 auto; }
 
 .site-footer p { margin: 0; color: var(--muted); }
 .site-footer a { display: inline-flex; gap: 0.45rem; align-items: center; }
+.footer-links { display: flex; gap: 1.5rem; align-items: center; flex-wrap: wrap; }
 
 /* Project detail */
 .project-page { --project-accent: var(--blue); }
@@ -611,6 +681,10 @@ svg { flex: 0 0 auto; }
 .project-page.accent-blue { --project-accent: var(--blue); }
 .project-page.accent-coral { --project-accent: var(--coral); }
 .project-page.accent-green { --project-accent: var(--green); }
+.project-card.accent-orange { --project-accent: var(--orange); }
+.project-card.accent-blue { --project-accent: var(--blue); }
+.project-card.accent-coral { --project-accent: var(--coral); }
+.project-card.accent-green { --project-accent: var(--green); }
 
 .project-hero {
   display: grid;
@@ -720,6 +794,61 @@ svg { flex: 0 0 auto; }
   color: var(--muted);
 }
 
+.case-study {
+  display: grid;
+  grid-template-columns: minmax(10rem, 2fr) minmax(0, 10fr);
+  border-bottom: 1px solid var(--ink);
+}
+
+.case-study-heading {
+  padding: clamp(2rem, 4vw, 4rem) var(--page-pad);
+  border-right: 1px solid var(--line);
+}
+
+.case-study-heading > span,
+.case-study-grid dt {
+  color: var(--project-accent);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+}
+
+.case-study-heading h2 {
+  margin: 1.25rem 0 0;
+  font-family: "Barlow Condensed", "Noto Sans SC Variable", sans-serif;
+  font-size: clamp(2.8rem, 5vw, 5rem);
+  font-weight: 500;
+  line-height: 0.95;
+}
+
+.case-study-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+}
+
+.case-study-grid > div {
+  padding: clamp(2rem, 4vw, 4rem) clamp(1.25rem, 3vw, 3rem);
+  border-right: 1px solid var(--line);
+}
+
+.case-study-grid > div:last-child { border-right: 0; }
+
+.case-study-grid dt {
+  display: flex;
+  gap: 0.7rem;
+  align-items: baseline;
+  color: var(--ink);
+}
+
+.case-study-grid dt span { color: var(--project-accent); }
+
+.case-study-grid dd {
+  margin: 2.5rem 0 0;
+  font-size: clamp(1rem, 1.25vw, 1.25rem);
+  line-height: 1.62;
+}
+
 .project-gallery {
   padding: clamp(4rem, 8vw, 8rem) var(--page-pad);
   border-bottom: 1px solid var(--ink);
@@ -765,17 +894,24 @@ svg { flex: 0 0 auto; }
   background: #e9ebe7;
 }
 
-.gallery-socialdog .gallery-grid figure,
+.gallery-socialdog .gallery-grid figure:first-child,
 .gallery-13110 .gallery-grid figure:first-child { grid-column: 1 / -1; }
+.gallery-socialdog .gallery-grid figure:nth-child(2) { grid-column: 2 / span 4; margin-top: 3rem; }
+.gallery-socialdog .gallery-grid figure:nth-child(3) { grid-column: 7 / span 4; margin-top: 3rem; }
 .gallery-anjuguard .gallery-grid figure { grid-column: span 4; margin-top: 0; }
 .gallery-deeploc .gallery-grid figure { grid-column: span 6; margin-top: 0; }
 
 .gallery-grid figcaption {
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
   margin-top: 0.5rem;
   color: var(--muted);
   font-family: "IBM Plex Mono", monospace;
   font-size: 0.62rem;
 }
+
+.gallery-grid figcaption span:last-child { text-align: right; }
 
 .project-system {
   display: grid;
@@ -901,6 +1037,8 @@ svg { flex: 0 0 auto; }
   }
   .project-system { grid-template-columns: 1fr 1fr; }
   .tool-list { grid-column: 2; }
+  .case-study { grid-template-columns: 1fr; }
+  .case-study-heading { border-right: 0; border-bottom: 1px solid var(--line); }
 }
 
 @media (max-width: 720px) {
@@ -913,17 +1051,18 @@ svg { flex: 0 0 auto; }
 
   .field-hero { display: block; min-height: auto; }
   .identity-block {
-    min-height: 27rem;
+    min-height: 24rem;
     border-right: 0;
     border-bottom: 1px solid var(--line);
   }
   .identity-block h1 { font-size: clamp(5.2rem, 26vw, 8rem); }
   .headline { width: 62%; margin-left: auto; font-size: 0.7rem; }
   .field-note { margin-left: 0; }
-  .thesis-block { display: block; min-height: 27rem; padding: 3.5rem var(--page-pad); }
+  .thesis-block { display: block; min-height: 30rem; padding: 3.5rem var(--page-pad); }
   .thesis-en { font-size: clamp(2.25rem, 9vw, 3.2rem); }
   .thesis-zh { font-size: 1.2rem; }
-  .current-note { justify-content: start; margin-top: 4rem; }
+  .current-note { justify-content: start; margin-top: 3rem; }
+  .hero-actions { justify-content: flex-start; margin-top: 2rem; }
   .time-scale { display: none; }
   .hero-diagonal { right: -20%; bottom: 23%; width: 95%; transform: rotate(-42deg); }
 
@@ -950,6 +1089,7 @@ svg { flex: 0 0 auto; }
   .about-copy h2 { font-size: 3.4rem; }
   .also-built { margin-top: 4rem; }
   .site-footer { align-items: flex-start; flex-direction: column; gap: 1rem; }
+  .footer-links { gap: 1.25rem; }
 
   .project-hero { display: block; }
   .back-link { margin-bottom: 2rem; }
@@ -963,6 +1103,11 @@ svg { flex: 0 0 auto; }
   .project-hero-copy h1 { font-size: clamp(5rem, 24vw, 8rem); }
   .project-intro { margin-top: 2rem; }
   .project-meta { display: block; }
+
+  .case-study-grid { display: block; }
+  .case-study-grid > div { border-right: 0; border-bottom: 1px solid var(--line); }
+  .case-study-grid > div:last-child { border-bottom: 0; }
+  .case-study-grid dd { margin-top: 1.5rem; }
 
   .gallery-grid,
   .gallery-anjuguard .gallery-grid,

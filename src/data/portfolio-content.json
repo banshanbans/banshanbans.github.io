@@ -1,18 +1,34 @@
 {
   "alsoBuilt": [
     {
+      "description": {
+        "en": "Study-abroad operations with source-aware research.",
+        "zh": "留学运营与可溯源项目研究。"
+      },
       "name": "UOfferPilot",
       "repository": null
     },
     {
+      "description": {
+        "en": "Reference-to-capture AI photography workflow.",
+        "zh": "从参考图到拍摄反馈的 AI 工作流。"
+      },
       "name": "SoloShot AI",
       "repository": "https://github.com/banshanbans/Hackathon"
     },
     {
+      "description": {
+        "en": "Research-led international education product concept.",
+        "zh": "以调研驱动的国际教育产品概念。"
+      },
       "name": "数启研途",
       "repository": "https://github.com/banshanbans/CMAU-Demo"
     },
     {
+      "description": {
+        "en": "Health videos into seven-day action loops.",
+        "zh": "把健康视频转化为七日行动循环。"
+      },
       "name": "MicroHabit",
       "repository": "https://github.com/banshanbans/MicroHabit"
     }
@@ -23,18 +39,38 @@
       "zh": "正在运营一家校园咖啡店，也在构建支撑它的软件。"
     },
     "github": "https://github.com/banshanbans",
-    "headline": "Computer Science · AI-native Product · Software Engineering",
+    "headline": "Computer Science Undergraduate · AI Product Builder · Software Engineer",
     "heroThesis": {
       "en": "I build systems that make complex decisions visible.",
       "zh": "让复杂决策变得可见、可用。"
     },
     "name": "Jin Dian",
     "nameZh": "金典",
-    "positioning": "I build AI-native products and software systems that turn complex decisions into workflows people can inspect, use, and improve."
+    "positioning": "I build AI-native products and software systems that turn complex decisions into workflows people can inspect, use, and improve.",
+    "publicLinks": [
+      {
+        "label": "GitHub",
+        "url": "https://github.com/banshanbans"
+      }
+    ]
   },
   "projects": [
     {
       "accent": "orange",
+      "caseStudy": {
+        "built": {
+          "en": "I adapted the platform foundation into café-specific Spring Boot modules and connected Vue and UniApp surfaces for customers, staff, and administrators.",
+          "zh": "我在既有平台基础上构建咖啡业务模块，并连接面向顾客、员工与管理者的 Spring Boot、Vue 和 UniApp 界面。"
+        },
+        "problem": {
+          "en": "Café operations fragment when ordering, staffing, stock, membership, and administration live in separate workflows.",
+          "zh": "当点单、排班、库存、会员与管理分散在不同流程中，咖啡店运营很容易断裂。"
+        },
+        "why": {
+          "en": "The software follows the handoffs of an operating campus café instead of a hypothetical product flow.",
+          "zh": "这套软件围绕一家正在运营的校园咖啡店的真实交接关系展开，而不是停留在概念流程。"
+        }
+      },
       "detailIntro": {
         "en": "A private operational system connecting customer ordering, store administration, workforce workflows, and inventory operations.",
         "zh": "一个私有运营系统，连接顾客点单、门店管理、人力流程与库存运营。"
@@ -63,11 +99,59 @@
       },
       "id": "socialdog",
       "images": [
-        "/assets/projects/socialdog-shift-note.png"
+        {
+          "alt": {
+            "en": "SocialDog administration sign-in surface",
+            "zh": "SocialDog 管理端登录界面"
+          },
+          "caption": {
+            "en": "Administration surface · release build",
+            "zh": "管理端界面 · 发布构建"
+          },
+          "sizes": "(max-width: 720px) 100vw, 60vw",
+          "src": "/assets/projects/socialdog-admin-1280.webp",
+          "srcset": {
+            "avif": "/assets/projects/socialdog-admin-640.avif 640w, /assets/projects/socialdog-admin-1280.avif 1280w",
+            "webp": "/assets/projects/socialdog-admin-640.webp 640w, /assets/projects/socialdog-admin-1280.webp 1280w"
+          }
+        },
+        {
+          "alt": {
+            "en": "SocialDog customer ordering entry",
+            "zh": "SocialDog 顾客点单入口"
+          },
+          "caption": {
+            "en": "Customer ordering entry · H5 release build",
+            "zh": "顾客点单入口 · H5 发布构建"
+          },
+          "sizes": "(max-width: 720px) 86vw, 390px",
+          "src": "/assets/projects/socialdog-customer-390.webp",
+          "srcset": {
+            "avif": "/assets/projects/socialdog-customer-390.avif 390w",
+            "webp": "/assets/projects/socialdog-customer-390.webp 390w"
+          }
+        },
+        {
+          "alt": {
+            "en": "SocialDog staff workcenter sign-in surface",
+            "zh": "SocialDog 员工工作台登录界面"
+          },
+          "caption": {
+            "en": "Staff workcenter access · H5 release build",
+            "zh": "员工工作台入口 · H5 发布构建"
+          },
+          "sizes": "(max-width: 720px) 86vw, 430px",
+          "src": "/assets/projects/socialdog-staff-430.webp",
+          "srcset": {
+            "avif": "/assets/projects/socialdog-staff-430.avif 430w",
+            "webp": "/assets/projects/socialdog-staff-430.webp 430w"
+          }
+        }
       ],
       "index": "01",
       "name": "SocialDog",
       "recognition": null,
+      "recognitionShort": null,
       "repository": null,
       "role": {
         "en": "Product builder · Full-stack developer",
@@ -89,63 +173,21 @@
       ]
     },
     {
-      "accent": "blue",
-      "detailIntro": {
-        "en": "A multi-agent policy experiment that compares control and treatment worlds while keeping actions, settlement, and evidence replayable.",
-        "zh": "一个多智能体政策实验系统，对照原始与干预世界，并让行动、结算与证据可回放。"
-      },
-      "domain": {
-        "en": "Same Checkpoint A/B",
-        "zh": "同一检查点 A/B"
-      },
-      "eyebrow": {
-        "en": "Policy Simulation",
-        "zh": "政策推演"
-      },
-      "features": {
-        "en": [
-          "Same-checkpoint branching",
-          "Human approval gates",
-          "Deterministic settlement",
-          "Replayable comparisons"
-        ],
-        "zh": [
-          "同检查点分叉",
-          "人工审批门",
-          "确定性结算",
-          "可回放对比"
-        ]
-      },
-      "id": "nev-policy-simulator",
-      "images": [
-        "/assets/projects/13110-interaction.jpg",
-        "/assets/projects/13110-comparison.jpg"
-      ],
-      "index": "02",
-      "name": "13110",
-      "recognition": null,
-      "repository": "https://github.com/banshanbans/13110",
-      "role": {
-        "en": "Product and simulation engineer",
-        "zh": "产品与仿真工程"
-      },
-      "shortCopy": {
-        "en": "One frozen checkpoint. Two policy worlds. Decisions stay inspectable.",
-        "zh": "同一冻结检查点，分叉成两个政策世界；决策过程始终可检查。"
-      },
-      "slug": "13110",
-      "status": {
-        "en": "Completed project",
-        "zh": "已完成项目"
-      },
-      "technologies": [
-        "Agents",
-        "FastAPI",
-        "React"
-      ]
-    },
-    {
       "accent": "coral",
+      "caseStudy": {
+        "built": {
+          "en": "I contributed to extending the MIT-licensed RASSAR foundation into a web and iOS flow with photo-quality gates, structured evidence, deterministic scoring, and A/B/C remediation plans.",
+          "zh": "我参与把 MIT 许可的 RASSAR 基础扩展为 Web 与 iOS 流程，加入照片质量门、结构化证据、确定性评分与 A/B/C 改造方案。"
+        },
+        "problem": {
+          "en": "Families may notice isolated home risks but still lack a clear way to document, prioritize, and act on them.",
+          "zh": "家庭可能看见零散的居家风险，却仍缺少记录、排序并采取行动的清晰方法。"
+        },
+        "why": {
+          "en": "Model suggestions become inspectable evidence and bounded choices instead of an opaque safety score.",
+          "zh": "模型建议被转化为可检查的证据和有边界的选择，而不是一个不透明的安全分数。"
+        }
+      },
       "detailIntro": {
         "en": "An elder-friendly assessment flow from photo quality and visible-risk evidence to deterministic prioritization, remediation options, budgets, and reports.",
         "zh": "面向长者家庭的评估流程：从照片质量与可见风险证据，走向确定性排序、改造选项、预算与报告。"
@@ -178,11 +220,15 @@
         "/assets/projects/anjuguard-risk.jpg",
         "/assets/projects/anjuguard-solutions.jpg"
       ],
-      "index": "03",
+      "index": "02",
       "name": "AnjuGuard",
       "recognition": {
         "en": "National First Prize, Visual Search Track · Douyin AI Innovators Program",
         "zh": "抖音 AI 创变者计划视觉搜索赛道全国一等奖"
+      },
+      "recognitionShort": {
+        "en": "National First Prize · Douyin AI Innovators",
+        "zh": "全国一等奖 · 抖音 AI 创变者"
       },
       "repository": "https://github.com/banshanbans/AnjuGuard",
       "role": {
@@ -206,7 +252,92 @@
       ]
     },
     {
+      "accent": "blue",
+      "caseStudy": {
+        "built": {
+          "en": "I implemented same-checkpoint control and treatment branches, constrained agents, human approval gates, deterministic quarterly settlement, and replayable comparisons.",
+          "zh": "我实现了同检查点对照与干预分支、受约束智能体、人工审批门、确定性季度结算和可回放对比。"
+        },
+        "problem": {
+          "en": "Policy discussion needs a way to compare interventions without presenting simulated outputs as real-world forecasts.",
+          "zh": "政策讨论需要比较干预方案，但不能把模拟结果包装成真实世界预测。"
+        },
+        "why": {
+          "en": "Assumptions, actor responses, approvals, and tradeoffs stay visible throughout the experiment.",
+          "zh": "实验中的假设、参与者响应、审批与权衡始终保持可见。"
+        }
+      },
+      "detailIntro": {
+        "en": "A multi-agent policy experiment that compares control and treatment worlds while keeping actions, settlement, and evidence replayable.",
+        "zh": "一个多智能体政策实验系统，对照原始与干预世界，并让行动、结算与证据可回放。"
+      },
+      "domain": {
+        "en": "Same Checkpoint A/B",
+        "zh": "同一检查点 A/B"
+      },
+      "eyebrow": {
+        "en": "Policy Simulation",
+        "zh": "政策推演"
+      },
+      "features": {
+        "en": [
+          "Same-checkpoint branching",
+          "Human approval gates",
+          "Deterministic settlement",
+          "Replayable comparisons"
+        ],
+        "zh": [
+          "同检查点分叉",
+          "人工审批门",
+          "确定性结算",
+          "可回放对比"
+        ]
+      },
+      "id": "nev-policy-simulator",
+      "images": [
+        "/assets/projects/13110-interaction.jpg",
+        "/assets/projects/13110-comparison.jpg"
+      ],
+      "index": "03",
+      "name": "13110",
+      "recognition": null,
+      "recognitionShort": null,
+      "repository": "https://github.com/banshanbans/13110",
+      "role": {
+        "en": "Product and simulation engineer",
+        "zh": "产品与仿真工程"
+      },
+      "shortCopy": {
+        "en": "One frozen checkpoint. Two policy worlds. Decisions stay inspectable.",
+        "zh": "同一冻结检查点，分叉成两个政策世界；决策过程始终可检查。"
+      },
+      "slug": "13110",
+      "status": {
+        "en": "Completed project",
+        "zh": "已完成项目"
+      },
+      "technologies": [
+        "Agents",
+        "FastAPI",
+        "React"
+      ]
+    },
+    {
       "accent": "green",
+      "caseStudy": {
+        "built": {
+          "en": "Our two-person team curated a 163-protein post-2023 temporal holdout, normalized nine labels, and evaluated top-1 and class-level behavior.",
+          "zh": "我们两人团队整理了包含 163 个 2023 年后蛋白的时间留出集，统一九类标签，并评估 Top-1 与类别表现。"
+        },
+        "problem": {
+          "en": "Reported benchmark performance may not show how a localization model behaves on newer plant proteins and minority classes.",
+          "zh": "已有基准成绩未必能说明定位模型在更新的植物蛋白和少数类别上如何表现。"
+        },
+        "why": {
+          "en": "The holdout exposes where aggregate accuracy hides class-level strengths, weaknesses, and mapping errors.",
+          "zh": "时间留出集揭示了总体准确率背后各类别的优势、弱点与标签映射错误。"
+        }
+      },
       "detailIntro": {
         "en": "A two-person bioinformatics evaluation of DeepLoc 2.0 Fast on 163 post-2023 plant proteins across nine localization classes.",
         "zh": "一个两人完成的生物信息学评估：在 163 个 2023 年后的植物蛋白、九个定位类别上测试 DeepLoc 2.0 Fast。"
@@ -241,6 +372,7 @@
       "index": "04",
       "name": "DeepLoc Benchmark",
       "recognition": null,
+      "recognitionShort": null,
       "repository": null,
       "role": {
         "en": "Research and evaluation",
