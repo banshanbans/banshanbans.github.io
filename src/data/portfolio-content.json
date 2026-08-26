@@ -1,0 +1,264 @@
+{
+  "alsoBuilt": [
+    {
+      "name": "UOfferPilot",
+      "repository": null
+    },
+    {
+      "name": "SoloShot AI",
+      "repository": "https://github.com/banshanbans/Hackathon"
+    },
+    {
+      "name": "数启研途",
+      "repository": "https://github.com/banshanbans/CMAU-Demo"
+    },
+    {
+      "name": "MicroHabit",
+      "repository": "https://github.com/banshanbans/MicroHabit"
+    }
+  ],
+  "profile": {
+    "currentNote": {
+      "en": "Currently running a campus coffee shop while building the software behind it.",
+      "zh": "正在运营一家校园咖啡店，也在构建支撑它的软件。"
+    },
+    "github": "https://github.com/banshanbans",
+    "headline": "Computer Science · AI-native Product · Software Engineering",
+    "heroThesis": {
+      "en": "I build systems that make complex decisions visible.",
+      "zh": "让复杂决策变得可见、可用。"
+    },
+    "name": "Jin Dian",
+    "nameZh": "金典",
+    "positioning": "I build AI-native products and software systems that turn complex decisions into workflows people can inspect, use, and improve."
+  },
+  "projects": [
+    {
+      "accent": "orange",
+      "detailIntro": {
+        "en": "A private operational system connecting customer ordering, store administration, workforce workflows, and inventory operations.",
+        "zh": "一个私有运营系统，连接顾客点单、门店管理、人力流程与库存运营。"
+      },
+      "domain": {
+        "en": "Coffee Shift",
+        "zh": "咖啡运营班次"
+      },
+      "eyebrow": {
+        "en": "Real Café · Real Operations",
+        "zh": "真实咖啡店 · 真实运营"
+      },
+      "features": {
+        "en": [
+          "Customer ordering and membership",
+          "Store administration",
+          "Workforce workflows",
+          "Inventory operations"
+        ],
+        "zh": [
+          "顾客点单与会员",
+          "门店管理",
+          "人力流程",
+          "库存运营"
+        ]
+      },
+      "id": "socialdog",
+      "images": [
+        "/assets/projects/socialdog-shift-note.png"
+      ],
+      "index": "01",
+      "name": "SocialDog",
+      "recognition": null,
+      "repository": null,
+      "role": {
+        "en": "Product builder · Full-stack developer",
+        "zh": "产品构建者 · 全栈开发"
+      },
+      "shortCopy": {
+        "en": "Software shaped around the handoffs of a real campus café.",
+        "zh": "围绕真实校园咖啡店交接关系构建的软件系统。"
+      },
+      "slug": "socialdog",
+      "status": {
+        "en": "Active build",
+        "zh": "持续构建"
+      },
+      "technologies": [
+        "Spring Boot",
+        "Vue",
+        "UniApp"
+      ]
+    },
+    {
+      "accent": "blue",
+      "detailIntro": {
+        "en": "A multi-agent policy experiment that compares control and treatment worlds while keeping actions, settlement, and evidence replayable.",
+        "zh": "一个多智能体政策实验系统，对照原始与干预世界，并让行动、结算与证据可回放。"
+      },
+      "domain": {
+        "en": "Same Checkpoint A/B",
+        "zh": "同一检查点 A/B"
+      },
+      "eyebrow": {
+        "en": "Policy Simulation",
+        "zh": "政策推演"
+      },
+      "features": {
+        "en": [
+          "Same-checkpoint branching",
+          "Human approval gates",
+          "Deterministic settlement",
+          "Replayable comparisons"
+        ],
+        "zh": [
+          "同检查点分叉",
+          "人工审批门",
+          "确定性结算",
+          "可回放对比"
+        ]
+      },
+      "id": "nev-policy-simulator",
+      "images": [
+        "/assets/projects/13110-interaction.jpg",
+        "/assets/projects/13110-comparison.jpg"
+      ],
+      "index": "02",
+      "name": "13110",
+      "recognition": null,
+      "repository": "https://github.com/banshanbans/13110",
+      "role": {
+        "en": "Product and simulation engineer",
+        "zh": "产品与仿真工程"
+      },
+      "shortCopy": {
+        "en": "One frozen checkpoint. Two policy worlds. Decisions stay inspectable.",
+        "zh": "同一冻结检查点，分叉成两个政策世界；决策过程始终可检查。"
+      },
+      "slug": "13110",
+      "status": {
+        "en": "Completed project",
+        "zh": "已完成项目"
+      },
+      "technologies": [
+        "Agents",
+        "FastAPI",
+        "React"
+      ]
+    },
+    {
+      "accent": "coral",
+      "detailIntro": {
+        "en": "An elder-friendly assessment flow from photo quality and visible-risk evidence to deterministic prioritization, remediation options, budgets, and reports.",
+        "zh": "面向长者家庭的评估流程：从照片质量与可见风险证据，走向确定性排序、改造选项、预算与报告。"
+      },
+      "domain": {
+        "en": "Home Safety Annotation",
+        "zh": "居家安全标注"
+      },
+      "eyebrow": {
+        "en": "Multimodal Home Safety",
+        "zh": "多模态居家安全"
+      },
+      "features": {
+        "en": [
+          "Photo quality gates",
+          "Structured risk evidence",
+          "Deterministic prioritization",
+          "A/B/C remediation plans"
+        ],
+        "zh": [
+          "照片质量门",
+          "结构化风险证据",
+          "确定性优先级",
+          "A/B/C 改造方案"
+        ]
+      },
+      "id": "elder-friendly-home",
+      "images": [
+        "/assets/projects/anjuguard-home.jpg",
+        "/assets/projects/anjuguard-risk.jpg",
+        "/assets/projects/anjuguard-solutions.jpg"
+      ],
+      "index": "03",
+      "name": "AnjuGuard",
+      "recognition": {
+        "en": "National First Prize, Visual Search Track · Douyin AI Innovators Program (repository-recorded)",
+        "zh": "抖音 AI 创新者大赛视觉搜索赛道全国一等奖（仓库记录）"
+      },
+      "repository": "https://github.com/banshanbans/AnjuGuard",
+      "role": {
+        "en": "Product and engineering contributor",
+        "zh": "产品与工程贡献者"
+      },
+      "shortCopy": {
+        "en": "Visible risks become evidence, priorities, and bounded remediation choices.",
+        "zh": "把可见风险转化为证据、优先级和有边界的改造方案。"
+      },
+      "slug": "anjuguard",
+      "status": {
+        "en": "Completed project",
+        "zh": "已完成项目"
+      },
+      "technologies": [
+        "VLM",
+        "FastAPI",
+        "React",
+        "iOS"
+      ]
+    },
+    {
+      "accent": "green",
+      "detailIntro": {
+        "en": "A two-person bioinformatics evaluation of DeepLoc 2.0 Fast on 163 post-2023 plant proteins across nine localization classes.",
+        "zh": "一个两人完成的生物信息学评估：在 163 个 2023 年后的植物蛋白、九个定位类别上测试 DeepLoc 2.0 Fast。"
+      },
+      "domain": {
+        "en": "Protein Sequence",
+        "zh": "蛋白质序列"
+      },
+      "eyebrow": {
+        "en": "Newer Plant Proteins",
+        "zh": "更新的植物蛋白"
+      },
+      "features": {
+        "en": [
+          "Post-2023 temporal holdout",
+          "Nine-label normalization",
+          "Top-1 and class metrics",
+          "Error analysis"
+        ],
+        "zh": [
+          "2023 年后时间留出集",
+          "九标签归一化",
+          "Top-1 与分类指标",
+          "错误分析"
+        ]
+      },
+      "id": "deeploc",
+      "images": [
+        "/assets/projects/deeploc-class-performance.jpg",
+        "/assets/projects/deeploc-error-cases.jpg"
+      ],
+      "index": "04",
+      "name": "DeepLoc Benchmark",
+      "recognition": null,
+      "repository": null,
+      "role": {
+        "en": "Research and evaluation",
+        "zh": "研究与评估"
+      },
+      "shortCopy": {
+        "en": "A temporal holdout asks how DeepLoc 2.0 generalizes beyond its original benchmark.",
+        "zh": "用时间留出集检验 DeepLoc 2.0 能否泛化到原基准之外。"
+      },
+      "slug": "deeploc",
+      "status": {
+        "en": "Completed project",
+        "zh": "已完成项目"
+      },
+      "technologies": [
+        "Bioinformatics",
+        "ML Evaluation"
+      ]
+    }
+  ]
+}
