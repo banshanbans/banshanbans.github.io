@@ -5,6 +5,7 @@ import {
   ArrowRight,
   ArrowUpRight,
   CrosshairSimple,
+  EnvelopeSimple,
   GithubLogo,
 } from "@phosphor-icons/react";
 import gsap from "gsap";
@@ -33,7 +34,7 @@ const ui = {
     alsoBuilt: "Also built",
     aboutTitle: "I like software that leaves the reasoning visible.",
     aboutBody:
-      "Across cafés, policy experiments, home safety, and bioinformatics, I keep returning to the same question: can a complex system show people what happened, why it happened, and what they can do next?",
+      "Across campus cafés, home safety, policy experiments, and native AI learning tools, I keep returning to the same question: can a complex system show people what happened, why it happened, and what they can do next?",
     github: "GitHub",
     back: "Back to index",
     role: "Role",
@@ -70,7 +71,7 @@ const ui = {
     alsoBuilt: "其他项目",
     aboutTitle: "我喜欢让推理过程保持可见的软件。",
     aboutBody:
-      "从咖啡店、政策实验、居家安全到生物信息学，我反复追问同一个问题：复杂系统能否让人看见发生了什么、为什么发生，以及下一步能做什么？",
+      "从校园咖啡店、居家安全、政策推演到原生 AI 课堂工具，我反复追问同一个问题：复杂系统能否让人看见发生了什么、为什么发生，以及下一步能做什么？",
     github: "GitHub",
     back: "返回索引",
     role: "角色",
@@ -370,6 +371,7 @@ function SiteFooter({ language }) {
         {(content.profile.publicLinks ?? []).map((link) => (
           <a key={link.url} href={link.url} {...externalLinkProps(link.url)}>
             {link.label === "GitHub" && <GithubLogo aria-hidden="true" />}
+            {link.label === "Email" && <EnvelopeSimple aria-hidden="true" />}
             {publicLinkLabel(link.label, language)}
           </a>
         ))}
@@ -414,7 +416,7 @@ function ProjectPage({ project, language, pathname }) {
               </a>
             ) : (
               <p className="repository-note">
-                {project.id === "socialdog" ? labels.privateBuild : labels.sourceUnavailable}
+                {project.id === "socialdog" || project.id === "classecho" ? labels.privateBuild : labels.sourceUnavailable}
               </p>
             )}
           </div>

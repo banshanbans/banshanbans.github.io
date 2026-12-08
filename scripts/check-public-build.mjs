@@ -12,7 +12,7 @@ if (content.projects.length !== 4) failures.push("portfolio must contain exactly
 if (content.alsoBuilt.length !== 4) failures.push("portfolio must contain exactly four also-built projects");
 
 const selectedOrder = content.projects.map((project) => project.name).join(",");
-if (selectedOrder !== "SocialDog,AnjuGuard,13110,DeepLoc Benchmark") {
+if (selectedOrder !== "SocialDog,AnjuGuard,13110,ClassEcho") {
   failures.push(`unexpected selected project order: ${selectedOrder}`);
 }
 
@@ -25,14 +25,14 @@ if (publicRepositories.join(",") !== "13110,AnjuGuard") {
 }
 
 const recognitions = content.projects.filter((project) => project.recognition).map((project) => project.name);
-if (recognitions.join(",") !== "AnjuGuard") {
+if (recognitions.join(",") !== "AnjuGuard,13110") {
   failures.push(`unexpected recognition set: ${recognitions.join(",")}`);
 }
 
 const shortRecognitions = content.projects
   .filter((project) => project.recognitionShort)
   .map((project) => project.name);
-if (shortRecognitions.join(",") !== "AnjuGuard") {
+if (shortRecognitions.join(",") !== "AnjuGuard,13110") {
   failures.push(`unexpected homepage recognition set: ${shortRecognitions.join(",")}`);
 }
 
@@ -53,11 +53,17 @@ if (!socialdog || socialdog.images.length !== 3 || socialdog.images.some((image)
   failures.push("SocialDog must expose three structured, privacy-safe product surfaces");
 }
 
+const classecho = content.projects.find((project) => project.id === "classecho");
+if (!classecho || classecho.images.length !== 2 || classecho.images.some((image) => typeof image !== "object")) {
+  failures.push("ClassEcho must expose two structured, conceptual architectural surfaces");
+}
+
 const privateMarkers = [
   "/Users/",
   "/private/tmp/",
   "UOfferPilotPrivate",
   "https://github.com/banshanbans/SocialDog",
+  "https://github.com/banshanbans/ClassEcho-iOS",
   "https://github.com/banshanbans/UOfferPilot",
 ];
 
@@ -99,11 +105,11 @@ const requiredRoutes = [
   "work/socialdog/index.html",
   "work/13110/index.html",
   "work/anjuguard/index.html",
-  "work/deeploc/index.html",
+  "work/classecho/index.html",
   "zh/work/socialdog/index.html",
   "zh/work/13110/index.html",
   "zh/work/anjuguard/index.html",
-  "zh/work/deeploc/index.html",
+  "zh/work/classecho/index.html",
   "404.html",
   ".nojekyll",
 ];
@@ -136,6 +142,13 @@ const optimizedAssets = filesUnder(path.join(root, "public", "assets", "projects
   .filter((file) => path.basename(file).startsWith("socialdog-") && /\.(?:avif|webp)$/.test(file));
 if (optimizedAssets.length !== 8) failures.push(`expected 8 optimized SocialDog assets, found ${optimizedAssets.length}`);
 for (const asset of optimizedAssets) {
+  if (statSync(asset).size > 300_000) failures.push(`${path.basename(asset)} exceeds 300 KB`);
+}
+
+const classEchoAssets = filesUnder(path.join(root, "public", "assets", "projects"))
+  .filter((file) => path.basename(file).startsWith("classecho-") && /\.(?:avif|webp)$/.test(file));
+if (classEchoAssets.length !== 8) failures.push(`expected 8 optimized ClassEcho assets, found ${classEchoAssets.length}`);
+for (const asset of classEchoAssets) {
   if (statSync(asset).size > 300_000) failures.push(`${path.basename(asset)} exceeds 300 KB`);
 }
 

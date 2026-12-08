@@ -2,10 +2,10 @@
   "alsoBuilt": [
     {
       "description": {
-        "en": "Study-abroad operations with source-aware research.",
-        "zh": "留学运营与可溯源项目研究。"
+        "en": "Post-2023 plant protein temporal holdout evaluating DeepLoc 2.0 across nine classes.",
+        "zh": "基于 163 个 2023 年后植物蛋白的时间留出集，评测 DeepLoc 2.0 九类定位泛化表现。"
       },
-      "name": "UOfferPilot",
+      "name": "DeepLoc Benchmark",
       "repository": null
     },
     {
@@ -35,8 +35,8 @@
   ],
   "profile": {
     "currentNote": {
-      "en": "Currently running a campus coffee shop while building the software behind it.",
-      "zh": "正在运营一家校园咖啡店，也在构建支撑它的软件。"
+      "en": "CS undergraduate (WKU '28) · Running a campus café with SocialDog while building ClassEcho iOS.",
+      "zh": "温州肯恩大学 CS 在读（2028 届）· 运营校园咖啡店与 SocialDog 系统，同步推进 ClassEcho 原生 iOS。"
     },
     "github": "https://github.com/banshanbans",
     "headline": "Computer Science Undergraduate · AI Product Builder · Software Engineer",
@@ -51,6 +51,10 @@
       {
         "label": "GitHub",
         "url": "https://github.com/banshanbans"
+      },
+      {
+        "label": "Email",
+        "url": "mailto:banshanbans@outlook.com"
       }
     ]
   },
@@ -59,21 +63,21 @@
       "accent": "orange",
       "caseStudy": {
         "built": {
-          "en": "I adapted the platform foundation into café-specific Spring Boot modules and connected Vue and UniApp surfaces for customers, staff, and administrators.",
-          "zh": "我在既有平台基础上构建咖啡业务模块，并连接面向顾客、员工与管理者的 Spring Boot、Vue 和 UniApp 界面。"
+          "en": "As store manager and sole technical lead, I built modular Spring Boot services, React/TypeScript Operations and H5 clients (with role permissions, scheduling/attendance approvals, and data dashboards synced with Feishu PRDs), launched the React Native/Expo iOS customer app on the App Store, redesigned native WeChat mini program checkout with silent OpenID guest ordering, and ran the two-wave 'Finals Survival Station' campaign reaching 500+ students.",
+          "zh": "作为店长及系统完全技术负责人，我主导开发了 Spring Boot 后端与 React/TypeScript 管理端、员工端及 H5（覆盖角色权限、排班/考勤审批流与经营看板，迭代同步飞书 PRD），将 React Native/Expo iOS 顾客端上线 App Store，主导微信原生小程序静默 OpenID 游客直付改造，并策划执行「期末生存补给站」两波次增长活动，覆盖 500+ 校内学生。"
         },
         "problem": {
-          "en": "Café operations fragment when ordering, staffing, stock, membership, and administration live in separate workflows.",
-          "zh": "当点单、排班、库存、会员与管理分散在不同流程中，咖啡店运营很容易断裂。"
+          "en": "Café operations fragment when ordering, staffing, approvals, stock, and customer retention live in separate tools—and heavy login walls hurt frontline checkout conversion.",
+          "zh": "当点单、排班审批、库存与会员运营分散在不同工具中，门店协同极易断裂；同时强登录下单门槛也会直接拉低一线顾客的转化体验。"
         },
         "why": {
-          "en": "The software follows the handoffs of an operating campus café instead of a hypothetical product flow.",
-          "zh": "这套软件围绕一家正在运营的校园咖啡店的真实交接关系展开，而不是停留在概念流程。"
+          "en": "Every architecture choice, checkout fix, and growth experiment is tested against live store handoffs rather than a hypothetical product flow.",
+          "zh": "每一次架构演进、结算改版与增长实验都直接接受真实门店经营交接的检验，而非停留在概念原型。"
         }
       },
       "detailIntro": {
-        "en": "A private operational system connecting customer ordering, store administration, workforce workflows, and inventory operations.",
-        "zh": "一个私有运营系统，连接顾客点单、门店管理、人力流程与库存运营。"
+        "en": "A private operational system connecting customer ordering, native WeChat guest checkout, store administration, workforce approvals, inventory, and campus growth campaigns.",
+        "zh": "面向真实营业的自研门店经营系统，打通顾客点单、微信原生结算、门店管理、排班考勤审批、库存与校园增长活动。"
       },
       "domain": {
         "en": "Coffee Shift",
@@ -85,16 +89,16 @@
       },
       "features": {
         "en": [
-          "Customer ordering and membership",
-          "Store administration",
-          "Workforce workflows",
-          "Inventory operations"
+          "App Store iOS & WeChat guest checkout",
+          "Back-office permissions & approval workflows",
+          "Workforce scheduling & inventory operations",
+          "Two-wave campus growth campaign (500+ students)"
         ],
         "zh": [
-          "顾客点单与会员",
-          "门店管理",
-          "人力流程",
-          "库存运营"
+          "App Store iOS 端与微信静默游客直付",
+          "运营后台权限、排班审批流与数据看板",
+          "门店排班、考勤与库存运营",
+          "两波次校园增长实验（覆盖 500+ 学生）"
         ]
       },
       "id": "socialdog",
@@ -154,12 +158,12 @@
       "recognitionShort": null,
       "repository": null,
       "role": {
-        "en": "Product builder · Full-stack developer",
-        "zh": "产品构建者 · 全栈开发"
+        "en": "Store manager · Sole technical lead",
+        "zh": "店长 · 系统完全技术负责人"
       },
       "shortCopy": {
-        "en": "Software shaped around the handoffs of a real campus café.",
-        "zh": "围绕真实校园咖啡店交接关系构建的软件系统。"
+        "en": "Full-stack café operations software, App Store iOS client, WeChat mini program, and campus growth.",
+        "zh": "围绕真实校园咖啡店构建的自研经营平台、App Store iOS 端、微信小程序与增长实验。"
       },
       "slug": "socialdog",
       "status": {
@@ -168,16 +172,16 @@
       },
       "technologies": [
         "Spring Boot",
-        "Vue",
-        "UniApp"
+        "React",
+        "TypeScript"
       ]
     },
     {
       "accent": "coral",
       "caseStudy": {
         "built": {
-          "en": "I contributed to extending the MIT-licensed RASSAR foundation into a web and iOS flow with photo-quality gates, structured evidence, deterministic scoring, and A/B/C remediation plans.",
-          "zh": "我参与把 MIT 许可的 RASSAR 基础扩展为 Web 与 iOS 流程，加入照片质量门、结构化证据、确定性评分与 A/B/C 改造方案。"
+          "en": "As sole technical lead, I built a self-developed multimodal web and iOS product flow with photo-quality gates, structured risk evidence, deterministic scoring and deduplication, and A/B/C remediation plans with reference budgets. RASSAR was only an early reference and is no longer used.",
+          "zh": "作为完全技术负责人，我主导完成了自研多模态 Web 与 iOS 全链路，覆盖照片质量门、可见风险结构化证据、确定性评分去重与 A/B/C 整改方案及预算报告（RASSAR 仅为早期参考，当前已不再使用）。"
         },
         "problem": {
           "en": "Families may notice isolated home risks but still lack a clear way to document, prioritize, and act on them.",
@@ -232,8 +236,8 @@
       },
       "repository": "https://github.com/banshanbans/AnjuGuard",
       "role": {
-        "en": "Product and engineering contributor",
-        "zh": "产品与工程贡献者"
+        "en": "Sole technical lead · Product builder",
+        "zh": "完全技术负责人 · 产品构建"
       },
       "shortCopy": {
         "en": "Visible risks become evidence, priorities, and bounded remediation choices.",
@@ -255,8 +259,8 @@
       "accent": "blue",
       "caseStudy": {
         "built": {
-          "en": "I implemented same-checkpoint control and treatment branches, constrained agents, human approval gates, deterministic quarterly settlement, and replayable comparisons.",
-          "zh": "我实现了同检查点对照与干预分支、受约束智能体、人工审批门、确定性季度结算和可回放对比。"
+          "en": "As sole technical lead, I built the FastAPI/SSE and React simulation platform with immutable same-checkpoint control/treatment branching, constrained multi-agent orchestration, human approval gates, deterministic quarterly settlement, and replayable evidence comparisons.",
+          "zh": "作为完全技术负责人，我独立构建了 FastAPI/SSE + React 政策推演平台，实现不可变同检查点对照/实验分叉、受约束多 Agent 编排、人工审批门控、确定性季度结算与证据链回放对比。"
         },
         "problem": {
           "en": "Policy discussion needs a way to compare interventions without presenting simulated outputs as real-world forecasts.",
@@ -268,8 +272,8 @@
         }
       },
       "detailIntro": {
-        "en": "A multi-agent policy experiment that compares control and treatment worlds while keeping actions, settlement, and evidence replayable.",
-        "zh": "一个多智能体政策实验系统，对照原始与干预世界，并让行动、结算与证据可回放。"
+        "en": "A multi-agent policy experiment modeling central, 31 provincial, and 10 automaker actors—comparing control and treatment worlds with replayable settlement and evidence.",
+        "zh": "覆盖中央、31 个省级主体与 10 家车企的多智能体政策推演系统，对照原始与干预世界，让行动、结算与证据链路全程可回放。"
       },
       "domain": {
         "en": "Same Checkpoint A/B",
@@ -300,12 +304,18 @@
       ],
       "index": "03",
       "name": "13110",
-      "recognition": null,
-      "recognitionShort": null,
+      "recognition": {
+        "en": "2026 Beijing National Finals Project · Douyin AI Innovators Program",
+        "zh": "抖音 AI 创变者计划 · 2026 北京全国总决赛项目"
+      },
+      "recognitionShort": {
+        "en": "2026 National Finals · Douyin AI Innovators",
+        "zh": "2026 全国总决赛 · 抖音 AI 创变者"
+      },
       "repository": "https://github.com/banshanbans/13110",
       "role": {
-        "en": "Product and simulation engineer",
-        "zh": "产品与仿真工程"
+        "en": "Sole technical lead · Simulation engineer",
+        "zh": "完全技术负责人 · 仿真工程"
       },
       "shortCopy": {
         "en": "One frozen checkpoint. Two policy worlds. Decisions stay inspectable.",
@@ -326,70 +336,101 @@
       "accent": "green",
       "caseStudy": {
         "built": {
-          "en": "Our two-person team curated a 163-protein post-2023 temporal holdout, normalized nine labels, and evaluated top-1 and class-level behavior.",
-          "zh": "我们两人团队整理了包含 163 个 2023 年后蛋白的时间留出集，统一九类标签，并评估 Top-1 与类别表现。"
+          "en": "As technical partner since September 2026, I participated in course knowledge-base development and completed the native Swift/SwiftUI iOS client—implementing AVAudioEngine segmented audio capture, local journal persistence and crash recovery, actor-isolated PCM/WebSocket streaming, and checksummed classroom-package backup and restore.",
+          "zh": "自 2026 年 9 月起担任技术合伙人，参与课程知识库研发，并完成原生 Swift / SwiftUI iOS App 完整开发：落地 AVAudioEngine 分段采音、本地日志持久化与异常恢复、Actor 隔离的 PCM/WebSocket 流式传输及带校验的整课备份恢复。"
         },
         "problem": {
-          "en": "Reported benchmark performance may not show how a localization model behaves on newer plant proteins and minority classes.",
-          "zh": "已有基准成绩未必能说明定位模型在更新的植物蛋白和少数类别上如何表现。"
+          "en": "Long lectures and multilingual coursework break fragile web recorders when audio drops, memory spikes, or lecture notes live apart from the original audio timeline.",
+          "zh": "长时间全英文课堂场景下，网页端录音易受中断与内存波动影响，且笔记、课件与原始音频时间轴往往彼此割裂。"
         },
         "why": {
-          "en": "The holdout exposes where aggregate accuracy hides class-level strengths, weaknesses, and mapping errors.",
-          "zh": "时间留出集揭示了总体准确率背后各类别的优势、弱点与标签映射错误。"
+          "en": "Keeping capture state, recovery journals, and backup checksums explicit turns long lectures into durable, inspectable study records.",
+          "zh": "把采音状态、异常恢复日志与课堂包校验边界显式化，让长课堂内容沉淀为稳定、可回溯的个人知识记录。"
         }
       },
       "detailIntro": {
-        "en": "A two-person bioinformatics evaluation of DeepLoc 2.0 Fast on 163 post-2023 plant proteins across nine localization classes.",
-        "zh": "一个两人完成的生物信息学评估：在 163 个 2023 年后的植物蛋白、九个定位类别上测试 DeepLoc 2.0 Fast。"
+        "en": "An AI learning workspace where I contribute as technical partner across course knowledge-base development and completed the native SwiftUI iOS client.",
+        "zh": "AI 课堂同传与课程知识工作台：担任技术合伙人参与知识库研发，并独立完成原生 SwiftUI iOS 客户端完整开发。"
       },
       "domain": {
-        "en": "Protein Sequence",
-        "zh": "蛋白质序列"
+        "en": "Classroom Audio & Recall",
+        "zh": "课堂音频与知识"
       },
       "eyebrow": {
-        "en": "Newer Plant Proteins",
-        "zh": "更新的植物蛋白"
+        "en": "AI Classroom · Native iOS",
+        "zh": "AI 课堂同传 · 原生 iOS"
       },
       "features": {
         "en": [
-          "Post-2023 temporal holdout",
-          "Nine-label normalization",
-          "Top-1 and class metrics",
-          "Error analysis"
+          "Native SwiftUI classroom interface",
+          "Segmented audio capture & crash recovery",
+          "Actor-isolated PCM/WebSocket streaming",
+          "Checksummed classroom-package backup & restore"
         ],
         "zh": [
-          "2023 年后时间留出集",
-          "九标签归一化",
-          "Top-1 与分类指标",
-          "错误分析"
+          "原生 SwiftUI 课堂界面与回放定位",
+          "AVAudioEngine 本地分段采音与异常恢复",
+          "Actor 隔离的 PCM/WebSocket 音频流传输",
+          "带校验的整课备份包导出与恢复"
         ]
       },
-      "id": "deeploc",
+      "id": "classecho",
       "images": [
-        "/assets/projects/deeploc-class-performance.jpg",
-        "/assets/projects/deeploc-error-cases.jpg"
+        {
+          "alt": {
+            "en": "Conceptual system schematic of ClassEcho native iOS audio capture, recovery, streaming, and backup pipeline",
+            "zh": "ClassEcho 原生 iOS 音频采集、恢复、流式传输与备份链路概念架构图"
+          },
+          "caption": {
+            "en": "Native iOS audio & recovery pipeline · conceptual schematic",
+            "zh": "原生 iOS 音频与恢复链路 · 概念架构图"
+          },
+          "sizes": "(max-width: 720px) 100vw, 50vw",
+          "src": "/assets/projects/classecho-pipeline-1280.webp",
+          "srcset": {
+            "avif": "/assets/projects/classecho-pipeline-640.avif 640w, /assets/projects/classecho-pipeline-1280.avif 1280w",
+            "webp": "/assets/projects/classecho-pipeline-640.webp 640w, /assets/projects/classecho-pipeline-1280.webp 1280w"
+          }
+        },
+        {
+          "alt": {
+            "en": "Conceptual interface schematic of ClassEcho native SwiftUI three-tab classroom workspace and package recovery flow",
+            "zh": "ClassEcho 原生 SwiftUI 三栏课堂工作台与课堂包恢复概念界面图"
+          },
+          "caption": {
+            "en": "Native SwiftUI workspace & state surfaces · conceptual schematic",
+            "zh": "原生 SwiftUI 课堂工作台与状态界面 · 概念示意图"
+          },
+          "sizes": "(max-width: 720px) 100vw, 50vw",
+          "src": "/assets/projects/classecho-workspace-1280.webp",
+          "srcset": {
+            "avif": "/assets/projects/classecho-workspace-640.avif 640w, /assets/projects/classecho-workspace-1280.avif 1280w",
+            "webp": "/assets/projects/classecho-workspace-640.webp 640w, /assets/projects/classecho-workspace-1280.webp 1280w"
+          }
+        }
       ],
       "index": "04",
-      "name": "DeepLoc Benchmark",
+      "name": "ClassEcho",
       "recognition": null,
       "recognitionShort": null,
       "repository": null,
       "role": {
-        "en": "Research and evaluation",
-        "zh": "研究与评估"
+        "en": "Technical partner · Native iOS lead",
+        "zh": "技术合伙人 · 原生 iOS 开发"
       },
       "shortCopy": {
-        "en": "A temporal holdout asks how DeepLoc 2.0 generalizes beyond its original benchmark.",
-        "zh": "用时间留出集检验 DeepLoc 2.0 能否泛化到原基准之外。"
+        "en": "Recoverable native SwiftUI classroom audio, streaming, and course knowledge workflows.",
+        "zh": "面向课堂实时采音、分段恢复与课程知识整理的原生 SwiftUI iOS 客户端与知识库实践。"
       },
-      "slug": "deeploc",
+      "slug": "classecho",
       "status": {
-        "en": "Completed project",
-        "zh": "已完成项目"
+        "en": "Active build",
+        "zh": "持续构建"
       },
       "technologies": [
-        "Bioinformatics",
-        "ML Evaluation"
+        "SwiftUI",
+        "iOS",
+        "WebSocket"
       ]
     }
   ]

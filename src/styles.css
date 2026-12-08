@@ -379,7 +379,7 @@ svg { flex: 0 0 auto; }
 .visual-socialdog img { object-position: center 22%; }
 .visual-13110 img { object-position: 50% 45%; }
 .visual-anjuguard img { object-position: 50% 46%; }
-.visual-deeploc img { object-position: 50% 58%; }
+.visual-classecho img { object-position: 50% 44%; }
 
 .field-panel:hover .field-visual img,
 .field-panel:focus-visible .field-visual img {
@@ -525,8 +525,8 @@ svg { flex: 0 0 auto; }
   max-width: 100%;
   margin: 0 0 1rem;
   padding: 0.38rem 0.52rem;
-  border: 1px solid var(--coral);
-  color: var(--coral);
+  border: 1px solid var(--project-accent, var(--coral));
+  color: var(--project-accent, var(--coral));
   font-family: "IBM Plex Mono", monospace;
   font-size: 0.6rem;
   line-height: 1.35;
@@ -552,7 +552,7 @@ svg { flex: 0 0 auto; }
 
 .project-card:nth-child(1) .project-card-image img { object-position: center 20%; }
 .project-card:nth-child(2) .project-card-image img { object-position: center 43%; }
-.project-card:nth-child(4) .project-card-image img { object-position: center 55%; }
+.project-card:nth-child(4) .project-card-image img { object-position: center 44%; }
 
 .project-card-cta {
   display: flex;
@@ -899,7 +899,7 @@ svg { flex: 0 0 auto; }
 .gallery-socialdog .gallery-grid figure:nth-child(2) { grid-column: 2 / span 4; margin-top: 3rem; }
 .gallery-socialdog .gallery-grid figure:nth-child(3) { grid-column: 7 / span 4; margin-top: 3rem; }
 .gallery-anjuguard .gallery-grid figure { grid-column: span 4; margin-top: 0; }
-.gallery-deeploc .gallery-grid figure { grid-column: span 6; margin-top: 0; }
+.gallery-classecho .gallery-grid figure { grid-column: span 6; margin-top: 0; }
 
 .gallery-grid figcaption {
   display: flex;
@@ -1111,11 +1111,11 @@ svg { flex: 0 0 auto; }
 
   .gallery-grid,
   .gallery-anjuguard .gallery-grid,
-  .gallery-deeploc .gallery-grid { display: block; }
+  .gallery-classecho .gallery-grid { display: block; }
   .gallery-grid figure,
   .gallery-grid figure:nth-child(even),
   .gallery-anjuguard .gallery-grid figure,
-  .gallery-deeploc .gallery-grid figure { margin: 0 0 2rem; }
+  .gallery-classecho .gallery-grid figure { margin: 0 0 2rem; }
 
   .project-system { display: block; }
   .feature-list,
