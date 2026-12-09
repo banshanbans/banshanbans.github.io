@@ -1,12 +1,16 @@
-import { useLayoutEffect, useMemo, useRef } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowDownRight,
   ArrowLeft,
   ArrowRight,
   ArrowUpRight,
+  Check,
+  Copy,
   CrosshairSimple,
   EnvelopeSimple,
   GithubLogo,
+  MagnifyingGlassPlus,
+  X,
 } from "@phosphor-icons/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -22,7 +26,7 @@ const ui = {
     about: "About",
     language: "中文",
     languageLabel: "View this page in Chinese",
-    fieldNote: "Field Note 026",
+    fieldNote: "Field Note · 2026.12",
     fieldIndex: "Project field notes",
     selectedWork: "Selected Work",
     fourSystems: "Four systems. One way of thinking.",
@@ -48,6 +52,15 @@ const ui = {
     recognition: "Recognition",
     visualRecord: "Visual record",
     frames: "frames",
+    inspectFrame: "Inspect full size",
+    closeLightbox: "Close",
+    prevFrame: "Previous frame",
+    nextFrame: "Next frame",
+    lightboxHint: "← / → navigate · ESC close",
+    copyEmail: "Copy",
+    copiedEmail: "Copied",
+    copyEmailLabel: "Copy email address",
+    copiedAnnouncement: "Email address copied to clipboard",
     nextProject: "Next project",
     footer: "Built as a bilingual field index.",
     visualAlt: (project) => `${project.name} project visual`,
@@ -59,7 +72,7 @@ const ui = {
     about: "关于",
     language: "EN",
     languageLabel: "View this page in English",
-    fieldNote: "现场记录 026",
+    fieldNote: "现场记录 · 2026.12",
     fieldIndex: "项目现场记录",
     selectedWork: "精选项目",
     fourSystems: "四个系统，一种思考方式。",
@@ -85,6 +98,15 @@ const ui = {
     recognition: "荣誉",
     visualRecord: "视觉记录",
     frames: "张",
+    inspectFrame: "查看大图",
+    closeLightbox: "关闭",
+    prevFrame: "上一张",
+    nextFrame: "下一张",
+    lightboxHint: "← / → 切换 · ESC 关闭",
+    copyEmail: "复制",
+    copiedEmail: "已复制",
+    copyEmailLabel: "复制邮箱地址",
+    copiedAnnouncement: "邮箱地址已复制到剪贴板",
     nextProject: "下一个项目",
     footer: "一个双语的现场索引。",
     visualAlt: (project) => `${project.name} 项目视觉资料`,
@@ -130,6 +152,58 @@ function publicLinkLabel(label, language) {
   return { Resume: "简历", Email: "邮箱" }[label] ?? label;
 }
 
+function emailFromLinks(links) {
+  const emailLink = (links ?? []).find((link) => link.url?.startsWith("mailto:"));
+  return emailLink ? emailLink.url.slice("mailto:".length) : null;
+}
+
+function CopyEmailButton({ email, language, compact = false }) {
+  const labels = ui[language];
+  const [copied, setCopied] = useState(false);
+  const timerRef = useRef(null);
+
+  useEffect(() => () => window.clearTimeout(timerRef.current), []);
+
+  const handleCopy = useCallback(async () => {
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(email);
+      } else {
+        const input = document.createElement("textarea");
+        input.value = email;
+        input.setAttribute("readonly", "");
+        input.style.position = "fixed";
+        input.style.opacity = "0";
+        document.body.appendChild(input);
+        input.select();
+        document.execCommand("copy");
+        document.body.removeChild(input);
+      }
+      setCopied(true);
+      window.clearTimeout(timerRef.current);
+      timerRef.current = window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      window.location.href = `mailto:${email}`;
+    }
+  }, [email]);
+
+  return (
+    <button
+      type="button"
+      className={`copy-email-btn${compact ? " is-compact" : ""}${copied ? " is-copied" : ""}`}
+      onClick={handleCopy}
+      aria-label={`${labels.copyEmailLabel}: ${email}`}
+      title={email}
+    >
+      {copied ? <Check aria-hidden="true" weight="bold" /> : <Copy aria-hidden="true" />}
+      <span>{copied ? labels.copiedEmail : labels.copyEmail}</span>
+      <span className="sr-only" aria-live="polite">
+        {copied ? labels.copiedAnnouncement : ""}
+      </span>
+    </button>
+  );
+}
+
 function ResponsiveImage({ image, language, alt = "", priority = false, decorative = false }) {
   const source = imageData(image);
   const resolvedAlt = decorative ? "" : t(source.alt, language) || alt;
@@ -150,6 +224,104 @@ function ResponsiveImage({ image, language, alt = "", priority = false, decorati
   );
 }
 
+function Lightbox({ project, activeIndex, onClose, onStep, language }) {
+  const labels = ui[language];
+  const closeButtonRef = useRef(null);
+  const image = project.images[activeIndex];
+  const source = imageData(image);
+  const total = project.images.length;
+  const caption = source.caption ? t(source.caption, language) : `${project.name} · ${activeIndex + 1}`;
+  const alt = t(source.alt, language) || `${labels.visualAlt(project)} ${activeIndex + 1}`;
+
+  useEffect(() => {
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    closeButtonRef.current?.focus();
+
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        onClose();
+      } else if (total > 1 && event.key === "ArrowRight") {
+        event.preventDefault();
+        onStep(1);
+      } else if (total > 1 && event.key === "ArrowLeft") {
+        event.preventDefault();
+        onStep(-1);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [onClose, onStep, total]);
+
+  return (
+    <div
+      className={`lightbox-backdrop accent-${project.accent}`}
+      role="dialog"
+      aria-modal="true"
+      aria-label={`${project.name} — ${caption}`}
+      onClick={(event) => {
+        if (event.target === event.currentTarget) onClose();
+      }}
+    >
+      <div className="lightbox-shell">
+        <div className="lightbox-header">
+          <div className="lightbox-meta">
+            <span className="lightbox-index">
+              {project.index}.{String(activeIndex + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
+            </span>
+            <span className="lightbox-caption">{caption}</span>
+          </div>
+          <button
+            ref={closeButtonRef}
+            type="button"
+            className="lightbox-btn"
+            onClick={onClose}
+            aria-label={labels.closeLightbox}
+          >
+            <span>{labels.closeLightbox}</span>
+            <X aria-hidden="true" />
+          </button>
+        </div>
+
+        <div className="lightbox-stage">
+          <ResponsiveImage image={image} language={language} alt={alt} priority />
+        </div>
+
+        <div className="lightbox-footer">
+          <span className="lightbox-hint">{total > 1 ? labels.lightboxHint : "ESC"}</span>
+          {total > 1 && (
+            <div className="lightbox-nav">
+              <button
+                type="button"
+                className="lightbox-btn"
+                onClick={() => onStep(-1)}
+                aria-label={labels.prevFrame}
+              >
+                <ArrowLeft aria-hidden="true" />
+                <span>{labels.prevFrame}</span>
+              </button>
+              <button
+                type="button"
+                className="lightbox-btn"
+                onClick={() => onStep(1)}
+                aria-label={labels.nextFrame}
+              >
+                <span>{labels.nextFrame}</span>
+                <ArrowRight aria-hidden="true" />
+              </button>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function useEntranceMotion(rootRef, routeKey) {
   useLayoutEffect(() => {
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -158,26 +330,26 @@ function useEntranceMotion(rootRef, routeKey) {
     const context = gsap.context(() => {
       const timeline = gsap.timeline({ defaults: { ease: "power3.out" } });
       timeline
-        .from("[data-hero-name]", { y: 28, autoAlpha: 0, duration: 0.72 })
-        .from("[data-hero-copy]", { y: 18, autoAlpha: 0, duration: 0.58 }, "-=0.4");
+        .from("[data-hero-name]", { y: 20, autoAlpha: 0, duration: 0.56 })
+        .from("[data-hero-copy]", { y: 14, autoAlpha: 0, duration: 0.46 }, "-=0.34");
 
       const fieldPanels = gsap.utils.toArray("[data-field-panel]");
       if (fieldPanels.length) {
-        timeline.from(fieldPanels, { y: 24, autoAlpha: 0, stagger: 0.08, duration: 0.5 }, "-=0.2");
+        timeline.from(fieldPanels, { y: 16, autoAlpha: 0, stagger: 0.055, duration: 0.4 }, "-=0.22");
       }
 
       const diagonal = gsap.utils.toArray("[data-diagonal]");
       if (diagonal.length) {
-        timeline.from(diagonal, { scaleX: 0, transformOrigin: "0% 50%", duration: 0.72 }, "-=0.62");
+        timeline.from(diagonal, { scaleX: 0, transformOrigin: "0% 50%", duration: 0.54 }, "-=0.45");
       }
 
       gsap.utils.toArray("[data-reveal]").forEach((element) => {
         gsap.from(element, {
-          y: 24,
+          y: 18,
           autoAlpha: 0,
-          duration: 0.62,
+          duration: 0.46,
           ease: "power3.out",
-          scrollTrigger: { trigger: element, start: "top 88%", once: true },
+          scrollTrigger: { trigger: element, start: "top 92%", once: true },
         });
       });
     }, rootRef);
@@ -250,10 +422,12 @@ function ProjectCard({ project, language }) {
         <h3>{project.name}</h3>
         <p className="project-card-eyebrow">{t(project.eyebrow, language)}</p>
         <p className="project-card-summary">{t(project.shortCopy, language)}</p>
-        {project.recognitionShort && (
+        {project.recognitionShort ? (
           <span className="project-card-recognition">{t(project.recognitionShort, language)}</span>
-        )}
-        <div className="project-card-image">
+        ) : project.milestoneShort ? (
+          <span className="project-card-milestone">{t(project.milestoneShort, language)}</span>
+        ) : null}
+        <div className={`project-card-image card-visual-${project.slug}`}>
           <ResponsiveImage image={project.images[0]} language={language} decorative />
         </div>
         <span className="project-card-cta">
@@ -268,6 +442,8 @@ function ProjectCard({ project, language }) {
 function HomePage({ language, pathname }) {
   const labels = ui[language];
   const { profile, projects, alsoBuilt } = content;
+  const email = emailFromLinks(profile.publicLinks);
+  const headline = language === "zh" ? (profile.headlineZh ?? profile.headline) : profile.headline;
   const rootRef = useRef(null);
   useEntranceMotion(rootRef, `home-${language}`);
 
@@ -282,15 +458,24 @@ function HomePage({ language, pathname }) {
               <span>{profile.name.toUpperCase()} /</span>
               <span lang="zh-CN">{profile.nameZh}</span>
             </h1>
-            <p className="headline">{profile.headline}</p>
+            <p className="headline">{headline}</p>
             <p className="field-note">{labels.fieldNote}</p>
             <CrosshairSimple className="registration-mark registration-one" aria-hidden="true" />
             <CrosshairSimple className="registration-mark registration-two" aria-hidden="true" />
           </div>
 
           <div className="thesis-block" data-hero-copy>
-            <p className="thesis-en">{profile.heroThesis.en}</p>
-            <p className="thesis-zh" lang="zh-CN">{profile.heroThesis.zh}</p>
+            {language === "zh" ? (
+              <>
+                <p className="thesis-primary thesis-zh-primary" lang="zh-CN">{profile.heroThesis.zh}</p>
+                <p className="thesis-secondary thesis-en-secondary" lang="en">{profile.heroThesis.en}</p>
+              </>
+            ) : (
+              <>
+                <p className="thesis-primary thesis-en">{profile.heroThesis.en}</p>
+                <p className="thesis-secondary thesis-zh" lang="zh-CN">{profile.heroThesis.zh}</p>
+              </>
+            )}
             <div className="current-note">
               <ArrowRight aria-hidden="true" />
               <p>{t(profile.currentNote, language)}</p>
@@ -300,9 +485,14 @@ function HomePage({ language, pathname }) {
                 {labels.selectedWorkAction}<ArrowDownRight aria-hidden="true" />
               </a>
               {(profile.publicLinks ?? []).map((link) => (
-                <a key={link.url} href={link.url} {...externalLinkProps(link.url)}>
-                  {publicLinkLabel(link.label, language)}<ArrowUpRight aria-hidden="true" />
-                </a>
+                <span key={link.url} className="hero-action-group">
+                  <a href={link.url} {...externalLinkProps(link.url)}>
+                    {publicLinkLabel(link.label, language)}<ArrowUpRight aria-hidden="true" />
+                  </a>
+                  {link.url.startsWith("mailto:") && email && (
+                    <CopyEmailButton email={email} language={language} compact />
+                  )}
+                </span>
               ))}
             </div>
             <div className="time-scale" aria-hidden="true">
@@ -364,16 +554,23 @@ function HomePage({ language, pathname }) {
 
 function SiteFooter({ language }) {
   const labels = ui[language];
+  const email = emailFromLinks(content.profile.publicLinks);
+
   return (
     <footer className="site-footer">
       <p>{labels.footer}</p>
       <div className="footer-links">
         {(content.profile.publicLinks ?? []).map((link) => (
-          <a key={link.url} href={link.url} {...externalLinkProps(link.url)}>
-            {link.label === "GitHub" && <GithubLogo aria-hidden="true" />}
-            {link.label === "Email" && <EnvelopeSimple aria-hidden="true" />}
-            {publicLinkLabel(link.label, language)}
-          </a>
+          <span key={link.url} className="footer-link-group">
+            <a href={link.url} {...externalLinkProps(link.url)}>
+              {link.label === "GitHub" && <GithubLogo aria-hidden="true" />}
+              {link.label === "Email" && <EnvelopeSimple aria-hidden="true" />}
+              {publicLinkLabel(link.label, language)}
+            </a>
+            {link.url.startsWith("mailto:") && email && (
+              <CopyEmailButton email={email} language={language} compact />
+            )}
+          </span>
         ))}
       </div>
     </footer>
@@ -383,10 +580,31 @@ function SiteFooter({ language }) {
 function ProjectPage({ project, language, pathname }) {
   const labels = ui[language];
   const rootRef = useRef(null);
+  const triggerRefs = useRef([]);
+  const [lightboxIndex, setLightboxIndex] = useState(null);
   const projects = content.projects;
   const currentIndex = projects.findIndex((item) => item.id === project.id);
   const nextProject = projects[(currentIndex + 1) % projects.length];
   useEntranceMotion(rootRef, `${project.id}-${language}`);
+
+  const closeLightbox = useCallback(() => {
+    setLightboxIndex((prev) => {
+      if (prev !== null) {
+        window.requestAnimationFrame(() => triggerRefs.current[prev]?.focus());
+      }
+      return null;
+    });
+  }, []);
+
+  const stepLightbox = useCallback(
+    (delta) => {
+      setLightboxIndex((prev) => {
+        if (prev === null) return null;
+        return (prev + delta + project.images.length) % project.images.length;
+      });
+    },
+    [project.images.length],
+  );
 
   return (
     <div className={`site-frame project-page accent-${project.accent}`} ref={rootRef}>
@@ -409,6 +627,12 @@ function ProjectPage({ project, language, pathname }) {
             <dl>
               <div><dt>{labels.role}</dt><dd>{t(project.role, language)}</dd></div>
               <div><dt>{labels.status}</dt><dd>{t(project.status, language)}</dd></div>
+              {project.recognition && (
+                <div>
+                  <dt>{labels.recognition}</dt>
+                  <dd className="meta-recognition">{t(project.recognition, language)}</dd>
+                </div>
+              )}
             </dl>
             {project.repository ? (
               <a className="repository-link" href={project.repository} target="_blank" rel="noreferrer">
@@ -449,12 +673,26 @@ function ProjectPage({ project, language, pathname }) {
           <div className="gallery-grid">
             {project.images.map((image, index) => (
               <figure key={imageData(image).src} data-reveal>
-                <ResponsiveImage
-                  image={image}
-                  language={language}
-                  alt={`${labels.visualAlt(project)} ${index + 1}`}
-                  priority={index === 0}
-                />
+                <button
+                  ref={(el) => {
+                    triggerRefs.current[index] = el;
+                  }}
+                  type="button"
+                  className="gallery-trigger"
+                  onClick={() => setLightboxIndex(index)}
+                  aria-label={`${labels.inspectFrame}: ${t(imageData(image).caption, language) || `${project.name} ${index + 1}`}`}
+                >
+                  <ResponsiveImage
+                    image={image}
+                    language={language}
+                    alt={`${labels.visualAlt(project)} ${index + 1}`}
+                    priority={index === 0}
+                  />
+                  <span className="gallery-zoom-badge" aria-hidden="true">
+                    <MagnifyingGlassPlus />
+                    <span>{labels.inspectFrame}</span>
+                  </span>
+                </button>
                 <figcaption>
                   <span>{project.index}.{String(index + 1).padStart(2, "0")}</span>
                   {imageData(image).caption && <span>{t(imageData(image).caption, language)}</span>}
@@ -494,6 +732,15 @@ function ProjectPage({ project, language, pathname }) {
         </a>
       </main>
       <SiteFooter language={language} />
+      {lightboxIndex !== null && (
+        <Lightbox
+          project={project}
+          activeIndex={lightboxIndex}
+          onClose={closeLightbox}
+          onStep={stepLightbox}
+          language={language}
+        />
+      )}
     </div>
   );
 }

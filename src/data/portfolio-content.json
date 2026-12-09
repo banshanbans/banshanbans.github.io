@@ -40,6 +40,7 @@
     },
     "github": "https://github.com/banshanbans",
     "headline": "Computer Science Undergraduate · AI Product Builder · Software Engineer",
+    "headlineZh": "计算机科学本科生 · AI 产品构建者 · 软件工程师",
     "heroThesis": {
       "en": "I build systems that make complex decisions visible.",
       "zh": "让复杂决策变得可见、可用。"
@@ -105,18 +106,18 @@
       "images": [
         {
           "alt": {
-            "en": "SocialDog administration sign-in surface",
-            "zh": "SocialDog 管理端登录界面"
+            "en": "Conceptual system overview of SocialDog multi-surface café operations platform",
+            "zh": "SocialDog 多端咖啡经营系统概念架构总览图"
           },
           "caption": {
-            "en": "Administration surface · release build",
-            "zh": "管理端界面 · 发布构建"
+            "en": "Multi-surface operations overview · conceptual schematic",
+            "zh": "多端经营系统总览 · 概念架构图"
           },
-          "sizes": "(max-width: 720px) 100vw, 60vw",
-          "src": "/assets/projects/socialdog-admin-1280.webp",
+          "sizes": "(max-width: 720px) 100vw, 80vw",
+          "src": "/assets/projects/socialdog-overview-1280.webp",
           "srcset": {
-            "avif": "/assets/projects/socialdog-admin-640.avif 640w, /assets/projects/socialdog-admin-1280.avif 1280w",
-            "webp": "/assets/projects/socialdog-admin-640.webp 640w, /assets/projects/socialdog-admin-1280.webp 1280w"
+            "avif": "/assets/projects/socialdog-overview-640.avif 640w, /assets/projects/socialdog-overview-1280.avif 1280w",
+            "webp": "/assets/projects/socialdog-overview-640.webp 640w, /assets/projects/socialdog-overview-1280.webp 1280w"
           }
         },
         {
@@ -150,9 +151,29 @@
             "avif": "/assets/projects/socialdog-staff-430.avif 430w",
             "webp": "/assets/projects/socialdog-staff-430.webp 430w"
           }
+        },
+        {
+          "alt": {
+            "en": "SocialDog administration sign-in surface",
+            "zh": "SocialDog 管理端登录界面"
+          },
+          "caption": {
+            "en": "Administration surface · release build",
+            "zh": "管理端界面 · 发布构建"
+          },
+          "sizes": "(max-width: 720px) 100vw, 60vw",
+          "src": "/assets/projects/socialdog-admin-1280.webp",
+          "srcset": {
+            "avif": "/assets/projects/socialdog-admin-640.avif 640w, /assets/projects/socialdog-admin-1280.avif 1280w",
+            "webp": "/assets/projects/socialdog-admin-640.webp 640w, /assets/projects/socialdog-admin-1280.webp 1280w"
+          }
         }
       ],
       "index": "01",
+      "milestoneShort": {
+        "en": "App Store iOS · 500+ Students",
+        "zh": "App Store 上线 · 覆盖 500+ 学生"
+      },
       "name": "SocialDog",
       "recognition": null,
       "recognitionShort": null,
@@ -225,6 +246,7 @@
         "/assets/projects/anjuguard-solutions.jpg"
       ],
       "index": "02",
+      "milestoneShort": null,
       "name": "AnjuGuard",
       "recognition": {
         "en": "National First Prize, Visual Search Track · Douyin AI Innovators Program",
@@ -303,6 +325,7 @@
         "/assets/projects/13110-comparison.jpg"
       ],
       "index": "03",
+      "milestoneShort": null,
       "name": "13110",
       "recognition": {
         "en": "2026 Beijing National Finals Project · Douyin AI Innovators Program",
@@ -410,6 +433,10 @@
         }
       ],
       "index": "04",
+      "milestoneShort": {
+        "en": "Native SwiftUI · iOS Client",
+        "zh": "原生 SwiftUI · iOS 客户端"
+      },
       "name": "ClassEcho",
       "recognition": null,
       "recognitionShort": null,

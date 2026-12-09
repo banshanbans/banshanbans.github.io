@@ -49,8 +49,8 @@ for (const project of content.alsoBuilt) {
 }
 
 const socialdog = content.projects.find((project) => project.id === "socialdog");
-if (!socialdog || socialdog.images.length !== 3 || socialdog.images.some((image) => typeof image !== "object")) {
-  failures.push("SocialDog must expose three structured, privacy-safe product surfaces");
+if (!socialdog || socialdog.images.length !== 4 || socialdog.images.some((image) => typeof image !== "object")) {
+  failures.push("SocialDog must expose four structured, privacy-safe product surfaces");
 }
 
 const classecho = content.projects.find((project) => project.id === "classecho");
@@ -140,7 +140,7 @@ for (const route of htmlRoutes) {
 
 const optimizedAssets = filesUnder(path.join(root, "public", "assets", "projects"))
   .filter((file) => path.basename(file).startsWith("socialdog-") && /\.(?:avif|webp)$/.test(file));
-if (optimizedAssets.length !== 8) failures.push(`expected 8 optimized SocialDog assets, found ${optimizedAssets.length}`);
+if (optimizedAssets.length !== 12) failures.push(`expected 12 optimized SocialDog assets, found ${optimizedAssets.length}`);
 for (const asset of optimizedAssets) {
   if (statSync(asset).size > 300_000) failures.push(`${path.basename(asset)} exceeds 300 KB`);
 }
