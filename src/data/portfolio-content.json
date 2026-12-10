@@ -179,8 +179,8 @@
       "recognitionShort": null,
       "repository": null,
       "role": {
-        "en": "Store manager · Sole technical lead",
-        "zh": "店长 · 系统完全技术负责人"
+        "en": "Founder · Store manager · Sole technical lead",
+        "zh": "创始人 · 店长 · 系统完全技术负责人"
       },
       "shortCopy": {
         "en": "Full-stack café operations software, App Store iOS client, WeChat mini program, and campus growth.",
@@ -247,7 +247,7 @@
       ],
       "index": "02",
       "milestoneShort": null,
-      "name": "AnjuGuard",
+      "name": "Elder-Friendly Home",
       "recognition": {
         "en": "National First Prize, Visual Search Track · Douyin AI Innovators Program",
         "zh": "抖音 AI 创变者计划视觉搜索赛道全国一等奖"
@@ -359,8 +359,8 @@
       "accent": "green",
       "caseStudy": {
         "built": {
-          "en": "As technical partner since September 2026, I participated in course knowledge-base development and completed the native Swift/SwiftUI iOS client—implementing AVAudioEngine segmented audio capture, local journal persistence and crash recovery, actor-isolated PCM/WebSocket streaming, and checksummed classroom-package backup and restore.",
-          "zh": "自 2026 年 9 月起担任技术合伙人，参与课程知识库研发，并完成原生 Swift / SwiftUI iOS App 完整开发：落地 AVAudioEngine 分段采音、本地日志持久化与异常恢复、Actor 隔离的 PCM/WebSocket 流式传输及带校验的整课备份恢复。"
+          "en": "Since September 2026, I have contributed to ClassEcho (class-echo.com) across course knowledge-base exploration, completed the native Swift/SwiftUI iOS client (AVAudioEngine segmented audio capture, local journal persistence and crash recovery, actor-isolated PCM/WebSocket streaming, and checksummed classroom-package backup/restore), and participated in Xiaohongshu content planning, campus club outreach, and WeChat community operations.",
+          "zh": "自 2026 年 9 月起深度参与 ClassEcho（class-echo.com）：推进语音转写选型与课程知识库调研，独立完成原生 Swift / SwiftUI iOS 客户端开发（AVAudioEngine 分段采音、本地日志持久化与异常恢复、Actor 隔离 PCM/WebSocket 流式传输及整课备份恢复），并参与官方小红书选题图文、高校留学生社团/万能墙推广及微信社群运营。"
         },
         "problem": {
           "en": "Long lectures and multilingual coursework break fragile web recorders when audio drops, memory spikes, or lecture notes live apart from the original audio timeline.",
@@ -372,8 +372,8 @@
         }
       },
       "detailIntro": {
-        "en": "An AI learning workspace where I contribute as technical partner across course knowledge-base development and completed the native SwiftUI iOS client.",
-        "zh": "AI 课堂同传与课程知识工作台：担任技术合伙人参与知识库研发，并独立完成原生 SwiftUI iOS 客户端完整开发。"
+        "en": "An AI classroom transcription and knowledge workspace (class-echo.com) where I lead product & native SwiftUI iOS client development and participate in campus community growth.",
+        "zh": "AI 课堂同传与课程知识工作台（class-echo.com）：负责产品研发与原生 SwiftUI iOS 客户端完整交付，并参与小红书内容传播与高校社群推广。"
       },
       "domain": {
         "en": "Classroom Audio & Recall",
@@ -442,8 +442,8 @@
       "recognitionShort": null,
       "repository": null,
       "role": {
-        "en": "Technical partner · Native iOS lead",
-        "zh": "技术合伙人 · 原生 iOS 开发"
+        "en": "Product & Native iOS Development",
+        "zh": "产品研发与原生 iOS 开发"
       },
       "shortCopy": {
         "en": "Recoverable native SwiftUI classroom audio, streaming, and course knowledge workflows.",
